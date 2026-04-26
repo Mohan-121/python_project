@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGROPREDICT</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="bg-light">
+  <div class="container-fluid py-4">
+    <div class="row justify-content-center">
+      <div class="col-lg-10 col-xl-8">
+        <div class="card shadow-lg border-0 rounded-4">
+          <div class="card-header bg-success bg-opacity-25 text-success text-center py-4 rounded-top-4">
+            <h1 class="display-4 mb-0"><i class="fas fa-seedling me-3"></i>AGROPREDICT</h1>
+            <p class="lead mb-0">Smart Crop Recommendation System</p>
+          </div>
+          <div class="card-body p-4">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light rounded-3 mb-4 p-2">
+              <div class="container-fluid justify-content-center">
+                <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link {% if request.endpoint == 'index' %}active fw-bold{% endif %}" href="{{ url_for('index') }}">
+                      <i class="fas fa-search me-2"></i>Predict
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link {% if request.endpoint == 'result' %}active fw-bold{% endif %}" href="{{ url_for('result') }}">
+                      <i class="fas fa-chart-line me-2"></i>Latest Result
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link {% if request.endpoint == 'history' %}active fw-bold{% endif %}" href="{{ url_for('history') }}">
+                      <i class="fas fa-history me-2"></i>History
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </nav>
+
+            <form id="predictionForm" method="post" class="needs-validation" novalidate>
+              <!-- Soil & Weather Parameters -->
+              <div class="card mb-4 border-success">
+                <div class="card-header bg-success bg-opacity-25 text-success">
+                  <h5 class="mb-0"><i class="fas fa-flask me-2"></i>Soil & Weather Parameters</h5>
+                </div>
+                <div class="card-body">
+                  <div class="row g-3">
+                    <div class="col-md-6 col-lg-4">
+                      <label for="N" class="form-label fw-semibold">Nitrogen (N)</label>
+                      <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-atom"></i></span>
+                        <input type="number" step="0.1" class="form-control" id="N" name="N" value="90" required>
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                      <label for="P" class="form-label fw-semibold">Phosphorus (P)</label>
+                      <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-atom"></i></span>
+                        <input type="number" step="0.1" class="form-control" id="P" name="P" value="42" required>
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                      <label for="K" class="form-label fw-semibold">Potassium (K)</label>
+                      <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-atom"></i></span>
+                        <input type="number" step="0.1" class="form-control" id="K" name="K" value="43" required>
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                      <label for="temperature" class="form-label fw-semibold">Temperature (°C)</label>
+                      <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-thermometer-half"></i></span>
+                        <input type="number" step="0.1" class="form-control" id="temperature" name="temperature" value="20.8" required>
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                      <label for="humidity" class="form-label fw-semibold">Humidity (%)</label>
+                      <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-tint"></i></span>
+                        <input type="number" step="0.1" class="form-control" id="humidity" name="humidity" value="82" required>
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                      <label for="ph" class="form-label fw-semibold">pH Level</label>
+                      <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-balance-scale"></i></span>
+                        <input type="number" step="0.1" class="form-control" id="ph" name="ph" value="6.5" required>
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <label for="rainfall" class="form-label fw-semibold">Rainfall (mm)</label>
+                      <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-cloud-rain"></i></span>
+                        <input type="number" step="0.1" class="form-control" id="rainfall" name="rainfall" value="202.9" required>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Crop Rotation & Seasonal Information -->
+              <div class="card mb-4 border-info">
+                <div class="card-header bg-info bg-opacity-25 text-info">
+                  <h5 class="mb-0"><i class="fas fa-sync-alt me-2"></i>Crop Rotation & Seasonal Info</h5>
+                </div>
+                <div class="card-body">
+                  <div class="row g-3">
+                    <div class="col-12">
+                      <label for="season" class="form-label fw-semibold">Current Season <span class="text-danger">*</span></label>
+                      <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-calendar-alt"></i></span>
+                        <select class="form-select" id="season" name="season" required>
+                          <option value="">Select Season</option>
+                          <option value="kharif">Kharif (Monsoon/Summer) - Jun to Oct</option>
+                          <option value="rabi">Rabi (Winter) - Oct to Mar</option>
+                          <option value="summer">Summer - Mar to Jun</option>
+                          <option value="year_round">Year Round</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <label for="previous_crop" class="form-label fw-semibold">Previous Crop (for Rotation Recommendation)</label>
+                      <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-leaf"></i></span>
+                        <select class="form-select" id="previous_crop" name="previous_crop">
+                          <option value="">-- Select Previous Crop (Optional) --</option>
+                          {% for crop in crops %}
+                            <option value="{{ crop }}">{{ crop | title }}</option>
+                          {% endfor %}
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                <button type="submit" class="btn btn-success btn-lg px-5" id="predictBtn">
+                  <i class="fas fa-magic me-2"></i>Predict Crop
+                </button>
+                <button type="button" class="btn btn-outline-danger btn-lg px-4" id="resetFormBtn">
+                  <i class="fas fa-undo me-2"></i>Reset Form
+                </button>
+              </div>
+            </form>
+
+            {% if error %}
+              <div class="alert alert-danger mt-4" role="alert">
+                <i class="fas fa-exclamation-triangle me-2"></i>{{ error }}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Modal -->
+  <div class="modal fade" id="loadingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body text-center p-4">
+          <div class="spinner-border text-success mb-3" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+          <h5>Analyzing your data...</h5>
+          <p class="text-muted">Our AI is predicting the best crop for your conditions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Modal -->
+  <div class="modal fade" id="resetModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="fas fa-question-circle me-2"></i>Reset Form?</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>This will reset all inputs to their default values.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-danger" id="resetConfirm">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('predictionForm');
+      const predictBtn = document.getElementById('predictBtn');
+      const resetBtn = document.getElementById('resetFormBtn');
+      const resetModal = new bootstrap.Modal(document.getElementById('resetModal'));
+      const loadingModal = new bootstrap.Modal(document.getElementById('loadingModal'));
+
+      // Form validation
+      form.addEventListener('submit', function(event) {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+        } else {
+          loadingModal.show();
+        }
+        form.classList.add('was-validated');
+      });
+
+      // Reset functionality
+      resetBtn.addEventListener('click', function() {
+        resetModal.show();
+      });
+
+      document.getElementById('resetConfirm').addEventListener('click', function() {
+        const previousValues = Array.from(form.elements)
+          .filter(el => el.name && el.value)
+          .reduce((acc, el) => {
+            acc[el.name] = el.value;
+            return acc;
+          }, {});
+
+        form.reset();
+        form.classList.remove('was-validated');
+        resetModal.hide();
+
+        // Show toast
+        showToast(previousValues);
+      });
+
+      function showToast(previousValues) {
+        const toastEl = document.createElement('div');
+        toastEl.className = 'toast align-items-center text-success bg-success bg-opacity-75 border-0 position-fixed bottom-0 end-0 m-3';
+        toastEl.setAttribute('role', 'alert');
+        toastEl.innerHTML = `
+          <div class="d-flex">
+            <div class="toast-body text-success">
+              <i class="fas fa-check-circle me-2"></i>Form reset successfully.
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+          </div>
+          <div class="toast-body border-top border-secondary pt-2">
+            <button class="btn btn-sm btn-outline-light" id="undoReset">Undo</button>
+          </div>
+        `;
+        document.body.appendChild(toastEl);
+
+        const toast = new bootstrap.Toast(toastEl);
+        toast.show();
+
+        document.getElementById('undoReset').addEventListener('click', function() {
+          Object.entries(previousValues).forEach(([name, value]) => {
+            const field = form.elements[name];
+            if (field) field.value = value;
+          });
+          toast.hide();
+        });
+
+        toastEl.addEventListener('hidden.bs.toast', function() {
+          toastEl.remove();
+        });
+      }
+
+      // Dynamic input feedback
+      const inputs = form.querySelectorAll('input, select');
+      inputs.forEach(input => {
+        input.addEventListener('input', function() {
+          if (this.checkValidity()) {
+            this.classList.remove('is-invalid');
+            this.classList.add('is-valid');
+          } else {
+            this.classList.remove('is-valid');
+            this.classList.add('is-invalid');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

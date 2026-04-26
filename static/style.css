@@ -1,0 +1,290 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap');
+
+/* Custom styles for AGROPREDICT */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f7fbf3 0%, #e9f2e9 100%);
+  min-height: 100vh;
+}
+
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(65, 86, 70, 0.08) !important;
+}
+
+.display-4 {
+  font-family: 'Playfair Display', serif;
+  background: linear-gradient(135deg, #5f9d7e 0%, #9dccb9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+}
+
+.navbar-nav .nav-link {
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  margin: 0 5px;
+}
+
+.navbar-nav .nav-link:hover {
+  background-color: rgba(103, 182, 137, 0.18);
+  transform: translateY(-1px);
+}
+
+.navbar-nav .nav-link.active {
+  background-color: rgba(103, 182, 137, 0.22);
+  color: #4a7a63 !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #7fc79c;
+  box-shadow: 0 0 0 0.25rem rgba(103, 182, 137, 0.18);
+}
+
+.btn {
+  transition: all 0.3s ease;
+  border-radius: 10px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(65, 86, 70, 0.08);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #7fc79c 0%, #a8d9b9 100%);
+  border: none;
+  color: #214d36;
+}
+
+.btn-success:hover {
+  background: linear-gradient(135deg, #a8d9b9 0%, #7fc79c 100%);
+}
+
+.input-group-text {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-color: #ced4da;
+}
+
+.alert-success {
+  background: linear-gradient(135deg, #edf6ed 0%, #d9eee0 100%);
+  border-color: #d4e8d8;
+  color: #2f5740;
+}
+
+.table {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table thead th {
+  border-bottom: 2px solid #dee2e6;
+  font-weight: 600;
+}
+
+.badge {
+  font-size: 0.85em;
+}
+
+.spinner-border {
+  animation: spinner-border 0.75s linear infinite;
+}
+
+/* Loading animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .display-4 {
+    font-size: 2.5rem;
+  }
+
+  .card-body {
+    padding: 1.5rem;
+  }
+
+  .btn-lg {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #8cc8a0 0%, #b7dcbc 100%);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #a7d0b3 0%, #8cc8a0 100%);
+}
+
+/* Enhanced modal styles */
+.modal-content {
+  border-radius: 15px;
+  border: none;
+  box-shadow: 0 10px 40px rgba(65, 86, 70, 0.08);
+}
+
+.modal-header {
+  border-bottom: 1px solid #dee2e6;
+  border-radius: 15px 15px 0 0;
+}
+
+/* List group enhancements */
+.list-group-item {
+  border: none;
+  border-radius: 8px !important;
+  margin-bottom: 5px;
+}
+
+.list-group-item-success {
+  background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+}
+
+.list-group-item-danger {
+  background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+}
+
+/* Progress bar for loading states */
+.progress {
+  height: 6px;
+  border-radius: 3px;
+}
+
+/* Tooltip enhancements */
+.tooltip-inner {
+  background-color: #7fc79c;
+  font-size: 0.875rem;
+}
+
+/* Animation for dynamic content */
+.dynamic-content {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Enhanced form validation */
+.was-validated .form-control:valid,
+.was-validated .form-select:valid {
+  border-color: #198754;
+}
+
+.was-validated .form-control:invalid,
+.was-validated .form-select:invalid {
+  border-color: #dc3545;
+}
+
+.valid-feedback,
+.invalid-feedback {
+  font-size: 0.875rem;
+}
+
+/* Custom focus styles */
+.form-control:focus,
+.form-select:focus {
+  transform: scale(1.02);
+  transition: transform 0.2s ease;
+}
+th { background: #f5f5f5; font-weight: 700; }
+th, td { padding: 12px; border-bottom: 1px solid #ddd; text-align: left; }
+.error { color: #5f9d7e; font-weight: bold; }
+
+/* FORCE ALL BOOTSTRAP COLORS TO LIGHT GREEN */
+
+/* Backgrounds */
+.bg-primary, .bg-secondary, .bg-success, .bg-danger, .bg-warning, .bg-info, .bg-light, .bg-dark,
+.bg-primary.bg-opacity-25, .bg-secondary.bg-opacity-25, .bg-success.bg-opacity-25,
+.bg-danger.bg-opacity-25, .bg-warning.bg-opacity-25, .bg-info.bg-opacity-25 {
+  background-color: #e9f2e9 !important;
+  background: #e9f2e9 !important;
+}
+
+/* Borders */
+.border-primary, .border-secondary, .border-success, .border-danger, .border-warning, .border-info {
+  border-color: #9dccb9 !important;
+}
+
+/* Texts */
+.text-primary, .text-secondary, .text-success, .text-danger, .text-warning, .text-info, .text-muted, .text-secondary {
+  color: #386f54 !important;
+}
+
+/* Buttons */
+.btn-primary, .btn-secondary, .btn-success, .btn-danger, .btn-warning, .btn-info,
+.btn-outline-primary, .btn-outline-secondary, .btn-outline-success, .btn-outline-danger, .btn-outline-warning, .btn-outline-info {
+  background: linear-gradient(135deg, #9dccb9 0%, #7fc79c 100%) !important;
+  border-color: #7fc79c !important;
+  color: #1a3c28 !important;
+  box-shadow: none !important;
+}
+
+.btn-primary:hover, .btn-secondary:hover, .btn-success:hover, .btn-danger:hover, .btn-warning:hover, .btn-info:hover,
+.btn-outline-primary:hover, .btn-outline-secondary:hover, .btn-outline-success:hover, .btn-outline-danger:hover, .btn-outline-warning:hover, .btn-outline-info:hover {
+  background: linear-gradient(135deg, #7fc79c 0%, #9dccb9 100%) !important;
+  color: #1a3c28 !important;
+}
+
+/* Alerts */
+.alert-primary, .alert-secondary, .alert-success, .alert-danger, .alert-warning, .alert-info {
+  background: #e9f2e9 !important;
+  border-color: #9dccb9 !important;
+  color: #386f54 !important;
+}
+
+/* Badges */
+.badge.bg-success, .badge.bg-primary, .badge.bg-info, .badge.bg-warning, .badge.bg-danger, .badge.bg-secondary {
+  background-color: #9dccb9 !important;
+  color: #1a3c28 !important;
+}
+
+/* List group items */
+.list-group-item-success, .list-group-item-danger, .list-group-item-warning, .list-group-item-info, .list-group-item-primary {
+  background: #e9f2e9 !important;
+  color: #386f54 !important;
+}
+
+.form-control:invalid, .form-select:invalid {
+  border-color: #9dccb9 !important;
+}
+
+.was-validated .form-control:invalid, .was-validated .form-select:invalid {
+  border-color: #9dccb9 !important;
+}
+
+/* overriding text-danger span for required inputs */
+.text-danger {
+  color: #386f54 !important;
+}
